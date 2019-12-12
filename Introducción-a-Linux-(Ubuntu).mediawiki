@@ -1,0 +1,66 @@
+`(% class="TextBody" %)
+Muchas de las herramientas bioinformáticas de tipo open source que se usan hoy en día se ejecutan en un entorno UNIX. Uno de los más famosos es Linux, del cual se pueden descargar varias versiones o compilaciones que se diferencian principalmente en el modo de instalar los distintos paquetes o programas. La distribución que vamos a usar es Ubuntu ([[www.ubuntu.com>>url:http://www.ubuntu.com/]]).
+
+(% class="TextBody" %)
+[[image:http://upload.wikimedia.org/wikipedia/commons/b/b4/Ubuntu_Desktop_12.10.png||height="263" width="468"]]
+
+(% class="TextBody" %)
+//Escritorio de Ubuntu//
+
+
+(% class="TextBody" %)
+[[image:https://i.stack.imgur.com/CNf2r.png||height="394" width="700"]]
+
+(% class="TextBody" %)
+//Terminal o Ventana de Comandos//
+
+(% class="TextBody" %)
+Las herramientas que vamos a usar se han de ejecutar en la ventana de comandos o Terminal. No vamos a entrar en detalle de todos los comandos del sistema UNIX (si estáis interesados os recomiendo visitar [[http:~~/~~/korflab.ucdavis.edu/unix_and_Perl/>>url:http://korflab.ucdavis.edu/unix_and_Perl/]]) pero sí es conveniente que sepáis unos cuantos para moveros entre directorios y manejar ficheros.
+
+(% class="TextBody" id="HComandoscomunesparaelmanejodedirectorios" %)
+== Comandos comunes para el manejo de directorios ==
+
+* (% style="tab-stops:list 36.0pt" %)**pwd**: os indica el directorio en el que os encontráis.
+* (% style="tab-stops:list 36.0pt" %)**mkdir <nombre de directorio>**: crea un nuevo directorios
+* (% style="tab-stops:list 36.0pt" %)**cd**: comando para cambiar de directorio. A diferencia de lo que ocurre en windows, la jerarquía del sistema de archivos no se basa en discos o particiones. Independientemente de los directorios existentes se sigue la siguiente jerarquía:
+** (% style="tab-stops:list 54.0pt" %)  /: es la raíz del sistema operativo. Todos los directorios parten de este punto. Si ejecutamos cd /, se cambia al directorio raíz.
+** (% style="tab-stops:list 54.0pt" %)/home: equivalente al directorio Users en Windows. A partir de /home se almacena la información de los distintos usuarios del sistema, en nuestro caso /home/qiime/. Si ejecutamos simplemente cd, se cambia al directorio /home/qiime
+** (% style="tab-stops:list 54.0pt" %)/media: en este directorio se ubican los pendrive, discos duros externos... que se conecten al ordenador. Ejemplo: cd /media/Pendrivemiguel cambia al pendrive llamado Pendrivemiguel (a diferencia de lo que ocurre en Windows que tendría asignado una letra de unidad de disco)
+** (% style="tab-stops:list 54.0pt" %)El resto de directorios se dedican a almacenar programas preinstalados en el Sistema, información de bases de datos (si hubiera), páginas web (ej: /var/www), registro de eventos (/var/log)
+** (% style="tab-stops:list 54.0pt" %)./: alias del directorio en el que se está trabajando
+** (% style="tab-stops:list 54.0pt" %)../: alias del directorio superior al que se está trabajando. Si ejecutamos cd .. cambiamos al directorio superior.
+** (% style="tab-stops:list 54.0pt" %)~~/: alias del directorio home. En nuestro caso /home/qiime/
+
+== Comando comunes para el manejo de archivos ==
+
+* (% style="tab-stops:list 36.0pt" %)**ls**: muestra el contenido del directorio. Si se añade -al muestra información completa (fecha, permisos, archivos ocultos). Se pueden usar comodines:
+** (% style="tab-stops:list 54.0pt" %)*: cualquier cadena de caracteres (de longitud variable).
+** (% style="tab-stops:list 54.0pt" %)?: cualquier carácter (sólo uno)
+* (% style="tab-stops:list 36.0pt" %)**cp <archivo(s)> <directorio de destino>**: comando para copiar archivos. Si se incluye la opción -R sirve para copiar directorios. Si en vez de especificar un directorio de destino especificamos un nombre de archivo se crea una copia del archivo original pero con otro nombre.
+* (% style="tab-stops:list 36.0pt" %)**mv <archivo(s)> <directorio de destino>**: funciona igual que cp, pero en vez de generar una copia del archivo, lo traslada al directorio deseado.
+* (% style="tab-stops:list 36.0pt" %)**head <archivo>**: muestra en el terminal las primeras líneas de un archivo.
+* (% style="tab-stops:list 36.0pt" %)**tail <archivo>**: muestra en el terminal las últimas líneas de un archivo.
+* (% style="tab-stops:list 36.0pt" %)**cat <archivo>**: muestra en el terminal el contenido de un archivo (si el archivo es muy grande no se podrá navegar por todo el archivo ya que la memoria del terminal es limitada)
+* (% style="tab-stops:list 36.0pt" %)**nano <archivo>**: editor de archivos en terminal
+* (% style="tab-stops:list 36.0pt" %)**gedit <archivo>**: sólo disponible en determinadas distribuciones de Linux (tipo Gnome), editor de archivos del sistema de ventanas.
+
+(% class="TextBody" %)
+Todos estos comandos se pueden usar en serie en lo que se denominan pipelines:
+
+* (% style="tab-stops:list 36.0pt" %)<comando1> | <comando2> : se utiliza entre comandos y sirve para redirigir el resultado del comando1 al comando2. Ej: ls –lt *fna | head Muestra los 10 archivos acabados en fna más modernos
+* (% style="tab-stops:list 36.0pt" %)<comando1> > nombrearchivo: se utiliza para redirigir el resultado de un comando a un archivo. Ej: ls *fna > secuencias.txt Almacena en secuencias.txt el listado de archivos acabados en fna
+
+(% class="box warningmessage" %)
+(((
+**IMPORTANTE: En los sistemas UNIX se distinguen las mayúsculas de las minúsculas. Por ejemplo ls * listará los archivos del directorio mientras que Ls, LS, lS no serán reconocidos como comandos.**
+)))
+
+
+Asimismo, no todos los comandos se pueden ejecutar sin ser el administrador del sistema. Si se quiere ejecutar algún comando en modo de Superusuario (o Administrador) ha de ir precedido por la palabra “sudo” (SuperUser DO). Ejemplo:
+
+(% class="box successmessage" %)
+{{{sudo apt-get install synaptic}}}
+
+
+(% class="TextBody" %)
+apt-get es un comando que se usa para instalar programas (en este caso synaptic) pero que sólo puede ser ejecutado en modo de Administrador.
